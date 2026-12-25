@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Basem Said — Full Stack Developer</title>
+    <meta name="description" content="Basem Said is a full stack (MERN) developer from Cairo. React interfaces on Node.js, Express and MongoDB back ends." />
+    <meta name="theme-color" content="#081226" />
+    <meta property="og:title" content="Basem Said — Full Stack Developer" />
+    <meta property="og:description" content="React interfaces on Node.js, Express and MongoDB back ends." />
+    <meta property="og:type" content="website" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var theme = stored || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

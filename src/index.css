@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: 250 250 249;
+    --surface: 255 255 255;
+    --surface2: 242 242 240;
+    --text: 10 10 10;
+    --muted: 95 95 93;
+    --accent: 10 10 10;
+    --line: 10 10 10;
+    --line-a: 0.14;
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 8 8 8;
+    --surface: 15 15 15;
+    --surface2: 24 24 24;
+    --text: 246 246 244;
+    --muted: 148 148 146;
+    --accent: 255 255 255;
+    --line: 255 255 255;
+    --line-a: 0.14;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-navy font-sans text-cream antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--text));
+    color: rgb(var(--bg));
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgb(var(--bg));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--line) / 0.25);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--line) / 0.4);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--text));
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-[92%] max-w-[1240px];
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-semibold uppercase tracking-[0.32em] text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-300;
+  }
+  .btn-accent {
+    @apply btn bg-accent text-navy hover:opacity-90;
+  }
+  .btn-ghost {
+    @apply btn border border-line text-cream hover:bg-cream hover:text-navy;
+  }
+
+  .card {
+    @apply relative overflow-hidden rounded-2xl border border-line bg-navy2;
+  }
+
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.02;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .marquee-mask {
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  /* Skill slider: swipeable, no scrollbar chrome. */
+.skill-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, #000 0, #000 94%, transparent 100%);
+}
+
+.skill-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.card-fade {
+    background: linear-gradient(
+      to top,
+      rgb(var(--bg) / 0.95) 0%,
+      rgb(var(--bg) / 0.45) 38%,
+      rgb(var(--bg) / 0) 66%
+    );
+  }
+
+  .underline-grow {
+    position: relative;
+  }
+  .underline-grow::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 1px;
+    width: 0;
+    background: currentColor;
+    transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .underline-grow:hover::after {
+    width: 100%;
+  }
+
+  .skill-item {
+    position: relative;
+  }
+  .skill-item + .skill-item::before {
+    content: "·";
+    position: absolute;
+    left: -0.62rem;
+    color: rgb(var(--muted));
+    opacity: 0.55;
+  }
+
+  .rail {
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 4vw;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail-bar {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---- motion ---------------------------------------------------------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--d, 0ms);
+}
+
+[data-reveal][data-in] {
+  opacity: 1;
+  transform: none;
+}
+
+.marquee-track {
+  animation: marquee-x 46s linear infinite;
+}
+
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.name-char {
+  display: inline-block;
+  transform: translateY(110%);
+  opacity: 0;
+  animation: name-up 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 42ms + 140ms);
+}
+
+@keyframes name-up {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.scroll-dot {
+  animation: scroll-dot 2.4s cubic-bezier(0.6, 0, 0.4, 1) infinite;
+}
+
+@keyframes scroll-dot {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: translateY(240%);
+    opacity: 0;
+  }
+}
+
+.tech-logo {
+  color: var(--brand);
+  transition: transform 0.35s ease, opacity 0.35s ease;
+  opacity: 0.95;
+}
+
+.tech-item:hover .tech-logo {
+  opacity: 1;
+  transform: translateY(-2px);
+}
+
+.tech-item:hover .tech-name {
+  color: rgb(var(--text));
+}
+
+/* Pointer devices: the logo is enough until you point at it. Touch screens
+   keep the names visible. */
+@media (hover: hover) and (pointer: fine) {
+  .tech-name {
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease;
+  }
+  .tech-item:hover .tech-name {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .name-char {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+  .marquee-track,
+  .scroll-dot {
+    animation: none !important;
+  }
+  .rail-bar {
+    transition: none;
+  }
+}
